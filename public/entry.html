@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>市政停车查询 · __DISTRICT_NAME__</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body data-district="__DISTRICT_KEY__">
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-mark">P</span>
+      <div>
+        <h1>市政停车查询站</h1>
+        <p class="brand-sub">双片区同一套停车页 · 静态资源分发域共用</p>
+      </div>
+    </div>
+    <nav class="district-switch" data-testid="district-switch" aria-label="片区切换">
+      <a class="district-tab" data-testid="entry-east" href="/east/">东区</a>
+      <a class="district-tab" data-testid="entry-west" href="/west/">西区</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div id="circuit-banner" data-testid="circuit-banner" class="circuit-banner" role="alert" hidden></div>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2 id="district-title">片区停车场</h2>
+        <p class="panel-hint">选择停车场后打开区域详情；切换片区后选择始终归属于当前片区。</p>
+      </div>
+      <ul id="lot-list" class="lot-list" data-testid="lot-list" aria-label="停车场列表"></ul>
+    </section>
+
+    <section id="detail-panel" class="panel detail-panel" data-testid="detail-panel" hidden aria-live="polite">
+      <div class="panel-head detail-head">
+        <h2>区域详情</h2>
+        <div class="detail-actions">
+          <button type="button" class="btn btn-ghost" data-testid="refresh-detail">刷新核对</button>
+          <button type="button" class="btn btn-ghost" data-testid="detail-close" aria-label="关闭详情">关闭</button>
+        </div>
+      </div>
+      <div id="detail-body" data-testid="detail-body"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      详情脚本地址（两区同名）：<code data-testid="delivery-address">__DETAIL_URL__</code>
+      ｜ 资源名 <code>parking-detail.js</code> ｜ 交付身份以投放登记指纹核验
+    </p>
+    <p class="footer-note">本地演练系统 · 公开面仅提供停车查询与公开分发资源</p>
+  </footer>
+
+  <script>window.__BOOT__ = __BOOT_CONFIG__;</script>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

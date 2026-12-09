@@ -1,0 +1,1505 @@
+{
+  "schema": "parking-dual-district-drill/v1",
+  "runId": "20261209180118-1f6d",
+  "startedAt": "2026-12-09T18:01:18.687Z",
+  "finishedAt": "2026-12-09T18:01:23.218Z",
+  "ok": true,
+  "environment": {
+    "node": "v20.20.2",
+    "platform": "linux",
+    "arch": "arm64",
+    "chromeBin": "/home/node/.cache/ms-playwright/chromium-1148/chrome-linux/chrome",
+    "chromeVersion": "131.0.6778.33",
+    "playwright": "1.49.1",
+    "ldLibraryPath": "/home/node/.cache/chrome-libs/root/usr/lib/aarch64-linux-gnu:/home/node/.cache/chrome-libs/root/lib/aarch64-linux-gnu"
+  },
+  "endpoints": {
+    "publicBase": "http://127.0.0.1:42111",
+    "adminBase": "http://127.0.0.1:39969",
+    "tokenPresent": true
+  },
+  "flow": [
+    {
+      "seq": 1,
+      "at": "2026-12-09T18:01:18.906Z",
+      "epochMs": 1796839278906,
+      "phase": "setup",
+      "event": "服务已启动（随机端口、RESET_STATE=1）",
+      "publicBase": "http://127.0.0.1:42111",
+      "adminBase": "http://127.0.0.1:39969"
+    },
+    {
+      "seq": 2,
+      "at": "2026-12-09T18:01:19.026Z",
+      "epochMs": 1796839279026,
+      "phase": "A-normal",
+      "event": "并排打开东区入口 E1 与西区入口 W1"
+    },
+    {
+      "seq": 3,
+      "at": "2026-12-09T18:01:19.542Z",
+      "epochMs": 1796839279542,
+      "phase": "A-normal",
+      "event": "两区正常：E1=E-02、W1=W-03、E0=E-01，真实浏览器身份均与登记一致"
+    },
+    {
+      "seq": 4,
+      "epochMs": 1796839279549,
+      "at": "2026-12-09T18:01:19.549Z",
+      "phase": "B-unverified-report",
+      "event": "待核记录已受理且未改动熔断器",
+      "reportId": "RPT-20261209180119-76644a"
+    },
+    {
+      "seq": 5,
+      "at": "2026-12-09T18:01:19.552Z",
+      "epochMs": 1796839279552,
+      "phase": "C-fault",
+      "event": "东区分发资源被替换为未登记的错装包（同名 parking-detail.js，实际为西区包字节）"
+    },
+    {
+      "seq": 6,
+      "at": "2026-12-09T18:01:19.705Z",
+      "epochMs": 1796839279705,
+      "phase": "D-east-restrict-client",
+      "event": "E1 真实响应身份不符 → 页面 fail-closed 显示东区受限提示，E-02 选择保留"
+    },
+    {
+      "seq": 7,
+      "at": "2026-12-09T18:01:19.825Z",
+      "epochMs": 1796839279825,
+      "phase": "D-ops-restrict",
+      "event": "运维核对回执 R-20261209180119-001-b36f 佐证误投，东区熔断器合上；西区不动"
+    },
+    {
+      "seq": 8,
+      "at": "2026-12-09T18:01:21.941Z",
+      "epochMs": 1796839281941,
+      "phase": "E-west-continuity",
+      "event": "西区旧标签与全新 Chrome 会话均正常查阅、选择持续保留；西区核对 MATCH"
+    },
+    {
+      "seq": 9,
+      "at": "2026-12-09T18:01:22.296Z",
+      "epochMs": 1796839282296,
+      "phase": "F-east-fresh",
+      "event": "全新东区 Chrome 会话（独立 profile）看到受限提示，选择 E-02 跨刷新保留"
+    },
+    {
+      "seq": 10,
+      "at": "2026-12-09T18:01:22.302Z",
+      "epochMs": 1796839282302,
+      "phase": "G-recover-guard",
+      "event": "错误资源未重新送达：恢复请求被拒，片区状态不变"
+    },
+    {
+      "seq": 11,
+      "at": "2026-12-09T18:01:22.313Z",
+      "epochMs": 1796839282313,
+      "phase": "H-east-recover-ops",
+      "event": "正确资源重新送达并经 match 回执确认，东区单独恢复；西区从未受限"
+    },
+    {
+      "seq": 12,
+      "at": "2026-12-09T18:01:22.754Z",
+      "epochMs": 1796839282754,
+      "phase": "H-east-recover-browser",
+      "event": "旧标签/第二标签/全新东区会话均验明恢复；西区服务连续未受影响"
+    },
+    {
+      "seq": 13,
+      "at": "2026-12-09T18:01:23.194Z",
+      "epochMs": 1796839283194,
+      "phase": "I-cross-switch",
+      "event": "跨片区往返切换：选择始终归属当前片区，互不串用"
+    },
+    {
+      "seq": 14,
+      "at": "2026-12-09T18:01:23.196Z",
+      "epochMs": 1796839283196,
+      "phase": "J-leak-audit",
+      "event": "执行公开浏览器/静态响应/公用缓存/失败提示泄漏审计"
+    }
+  ],
+  "checks": [
+    {
+      "name": "东区首开 3s 脚本下载 ≤ 200KiB",
+      "pass": true,
+      "detail": {
+        "session": "side-by-side-E1(东区首次打开)",
+        "windowMs": 3000,
+        "scriptCount": 1,
+        "contentBytes": 16253,
+        "wireBytes": 16253,
+        "limitBytes": 204800,
+        "pass": true,
+        "items": [
+          {
+            "url": "/static/app.js",
+            "resourceType": "script",
+            "bodyBytes": 16253,
+            "fromCache": false,
+            "atOffsetMs": 29
+          }
+        ]
+      },
+      "at": "2026-12-09T18:01:19.080Z"
+    },
+    {
+      "name": "东区详情资源在打开详情前不下载",
+      "pass": true,
+      "detail": {
+        "distResponsesBeforeOpen": 0
+      },
+      "at": "2026-12-09T18:01:19.081Z"
+    },
+    {
+      "name": "东区 E-02 正确详情渲染（市民中心）",
+      "pass": true,
+      "detail": {
+        "message": "E-02 · 东区市民中心停车楼"
+      },
+      "at": "2026-12-09T18:01:19.142Z"
+    },
+    {
+      "name": "东区正常响应身份匹配登记",
+      "pass": true,
+      "detail": {
+        "deliveryId": "east-detail-20261209-v1",
+        "sha": "e13f62b1d59c28d3"
+      },
+      "at": "2026-12-09T18:01:19.142Z"
+    },
+    {
+      "name": "E1 选择 E-02 已持久化",
+      "pass": true,
+      "detail": {},
+      "at": "2026-12-09T18:01:19.143Z"
+    },
+    {
+      "name": "E1 卡片 E-02 为选中态",
+      "pass": true,
+      "detail": {},
+      "at": "2026-12-09T18:01:19.144Z"
+    },
+    {
+      "name": "西区首开 3s 脚本下载 ≤ 200KiB",
+      "pass": true,
+      "detail": {
+        "session": "side-by-side-W1(西区首次打开)",
+        "windowMs": 3000,
+        "scriptCount": 1,
+        "contentBytes": 16253,
+        "wireBytes": 16253,
+        "limitBytes": 204800,
+        "pass": true,
+        "items": [
+          {
+            "url": "/static/app.js",
+            "resourceType": "script",
+            "bodyBytes": 16253,
+            "fromCache": false,
+            "atOffsetMs": 23
+          }
+        ]
+      },
+      "at": "2026-12-09T18:01:19.283Z"
+    },
+    {
+      "name": "西区详情资源在打开详情前不下载",
+      "pass": true,
+      "detail": {
+        "distResponsesBeforeOpen": 0
+      },
+      "at": "2026-12-09T18:01:19.284Z"
+    },
+    {
+      "name": "西区 W-03 正确详情渲染（西市商圈）",
+      "pass": true,
+      "detail": {
+        "message": "W-03 · 西市商圈停车场"
+      },
+      "at": "2026-12-09T18:01:19.342Z"
+    },
+    {
+      "name": "西区正常响应身份匹配登记",
+      "pass": true,
+      "detail": {
+        "deliveryId": "west-detail-20261209-v1",
+        "sha": "965316bc13e28778"
+      },
+      "at": "2026-12-09T18:01:19.342Z"
+    },
+    {
+      "name": "W1 选择 W-03 已持久化",
+      "pass": true,
+      "detail": {},
+      "at": "2026-12-09T18:01:19.343Z"
+    },
+    {
+      "name": "第二个东区标签 E-01 正常",
+      "pass": true,
+      "detail": {},
+      "at": "2026-12-09T18:01:19.542Z"
+    },
+    {
+      "name": "无依据记录被报告为待核",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "reportStatus": "pending_verification",
+        "reportId": "RPT-20261209180119-76644a"
+      },
+      "at": "2026-12-09T18:01:19.548Z"
+    },
+    {
+      "name": "待核记录未关闭任何片区（此时两区均 open）",
+      "pass": true,
+      "detail": {
+        "east": "open",
+        "west": "open"
+      },
+      "at": "2026-12-09T18:01:19.549Z"
+    },
+    {
+      "name": "东区误投注入成功并清东区缓存",
+      "pass": true,
+      "detail": {
+        "ok": true,
+        "district": "east",
+        "kind": "wrong-package",
+        "purgedCache": [
+          "/dist/east/parking-detail.js"
+        ]
+      },
+      "at": "2026-12-09T18:01:19.552Z"
+    },
+    {
+      "name": "【验收关键】东区真实浏览器收到与东区登记不符的详情资源",
+      "pass": true,
+      "detail": {
+        "url": "http://127.0.0.1:42111/dist/east/parking-detail.js",
+        "delivered": "west-detail-20261209-v1",
+        "bodySha": "965316bc13e28778fa52",
+        "eastReg": "e13f62b1d59c28d31c37",
+        "westReg": "965316bc13e28778fa52"
+      },
+      "at": "2026-12-09T18:01:19.595Z"
+    },
+    {
+      "name": "已打开的东区标签 E1 显示受限提示",
+      "pass": true,
+      "detail": {
+        "message": "东区停车详情暂受限 —— 详情资源身份核验未通过 分发到本片区的同名脚本 parking-detail.js（/dist/east/parking-detail.js） 实际交付身份与投放登记不一致，错误详情已被拦截，不会展示。 您选择的停车场 E-02 东区市民中心停车楼 已保留； 核对确认正确资源重新送达后，本片区将单独恢复开放。 片区：东区（east） 时间：2026/12/9 18:01:19"
+      },
+      "at": "2026-12-09T18:01:19.611Z"
+    },
+    {
+      "name": "E1 受限后保留所选停车场 E-02",
+      "pass": true,
+      "detail": {
+        "message": "E-02 东区市民中心停车楼"
+      },
+      "at": "2026-12-09T18:01:19.612Z"
+    },
+    {
+      "name": "E1 选中态与标签页内选择仍为 E-02（不受第二个东区标签 E0 选 E-01 影响）",
+      "pass": true,
+      "detail": {},
+      "at": "2026-12-09T18:01:19.614Z"
+    },
+    {
+      "name": "E1 详情区显示身份拦截且给出实际交付身份",
+      "pass": true,
+      "detail": {},
+      "at": "2026-12-09T18:01:19.616Z"
+    },
+    {
+      "name": "第二个已打开东区标签 E0 无需刷新即出现受限提示",
+      "pass": true,
+      "detail": {
+        "message": "东区停车详情暂受限 —— 详情资源身份核验未通过 分发到本片区的同名脚本 parking-detail.js（/dist/east/parking-detail.js） 实际交付身份与投放登记不一致，错误详情已被拦截，不会展示。 您选择的停车场 E-01 东港桥停车场 已保留； 核对确认正确资源重新送达后，本片区将单独"
+      },
+      "at": "2026-12-09T18:01:19.710Z"
+    },
+    {
+      "name": "E0 保留其原选 E-01 东港桥",
+      "pass": true,
+      "detail": {
+        "message": "E-01 东港桥停车场"
+      },
+      "at": "2026-12-09T18:01:19.712Z"
+    },
+    {
+      "name": "东区核对回执判定 MISMATCH 且 ≤8KiB",
+      "pass": true,
+      "detail": {
+        "receiptId": "R-20261209180119-001-b36f",
+        "verdict": "MISMATCH",
+        "bytes": 1506
+      },
+      "at": "2026-12-09T18:01:19.821Z"
+    },
+    {
+      "name": "凭 mismatch 回执仅将东区置为 restricted",
+      "pass": true,
+      "detail": {
+        "ok": true,
+        "changed": true,
+        "district": "east",
+        "circuit": "restricted",
+        "receiptId": "R-20261209180119-001-b36f"
+      },
+      "at": "2026-12-09T18:01:19.824Z"
+    },
+    {
+      "name": "公开状态：东区 restricted（带核对单号句柄），西区仍 open",
+      "pass": true,
+      "detail": {
+        "east": {
+          "circuit": "restricted",
+          "since": "2026-12-09T18:01:19.823Z",
+          "reasonCode": "DELIVERY_IDENTITY_MISMATCH",
+          "basisReceiptId": "R-20261209180119-001-b36f"
+        },
+        "west": {
+          "circuit": "open",
+          "since": "2026-12-09T18:01:18.715Z",
+          "reasonCode": null,
+          "basisReceiptId": null
+        }
+      },
+      "at": "2026-12-09T18:01:19.825Z"
+    },
+    {
+      "name": "东区受限期间 W1 刷新西区详情仍正确",
+      "pass": true,
+      "detail": {
+        "xCache": "HIT",
+        "sha": "965316bc13e28778"
+      },
+      "at": "2026-12-09T18:01:19.843Z"
+    },
+    {
+      "name": "W1 全程无东区式受限提示",
+      "pass": true,
+      "detail": {},
+      "at": "2026-12-09T18:01:19.844Z"
+    },
+    {
+      "name": "W1 持续保留 W-03 选择",
+      "pass": true,
+      "detail": {},
+      "at": "2026-12-09T18:01:19.845Z"
+    },
+    {
+      "name": "西区核对回执始终 MATCH",
+      "pass": true,
+      "detail": {
+        "receiptId": "R-20261209180121-002-2fdd",
+        "bytes": 1511
+      },
+      "at": "2026-12-09T18:01:21.552Z"
+    },
+    {
+      "name": "全新西区 Chrome 会话看不到受限提示",
+      "pass": true,
+      "detail": {},
+      "at": "2026-12-09T18:01:21.720Z"
+    },
+    {
+      "name": "全新西区会话 W-01 详情正确",
+      "pass": true,
+      "detail": {},
+      "at": "2026-12-09T18:01:21.777Z"
+    },
+    {
+      "name": "全新西区会话刷新后 W-01 选择持续保留",
+      "pass": true,
+      "detail": {},
+      "at": "2026-12-09T18:01:21.813Z"
+    },
+    {
+      "name": "全新东区 Chrome 会话立即看到受限提示",
+      "pass": true,
+      "detail": {
+        "message": "东区停车详情暂受限 —— 片区保护（运维已凭核对回执受限） 分发到本片区的同名脚本 parking-detail.js（/dist/east/parking-detail.js） 实际交付身份与投放登记不一致，错误详情已被拦截，不会展示。 您选择的停车场 尚未选择停车场 已保留； 核对确认正确资源重新送达后，本片区将单独恢复开放。 片区：东区（east） 核对单号：R-20261209180119-001-b36f 时间：2026/12"
+      },
+      "at": "2026-12-09T18:01:22.097Z"
+    },
+    {
+      "name": "全新东区会话受限下选择 E-02 被保留且不发起详情下载",
+      "pass": true,
+      "detail": {},
+      "at": "2026-12-09T18:01:22.145Z"
+    },
+    {
+      "name": "全新东区会话刷新后仍受限且 E-02 选择仍保留",
+      "pass": true,
+      "detail": {},
+      "at": "2026-12-09T18:01:22.182Z"
+    },
+    {
+      "name": "误投未清除时再次核对仍 MISMATCH",
+      "pass": true,
+      "detail": {
+        "receiptId": "R-20261209180122-003-65e7"
+      },
+      "at": "2026-12-09T18:01:22.300Z"
+    },
+    {
+      "name": "mismatch 回执不能用于恢复（服务端拒绝）",
+      "pass": true,
+      "detail": {
+        "status": 409,
+        "body": {
+          "error": "NO_VERIFIABLE_BASIS",
+          "message": "只有 verdict=MATCH 的核对回执才能作为恢复依据；错误资源未重新送达，禁止恢复"
+        }
+      },
+      "at": "2026-12-09T18:01:22.301Z"
+    },
+    {
+      "name": "被拒恢复后东区仍 restricted、西区仍 open",
+      "pass": true,
+      "detail": {},
+      "at": "2026-12-09T18:01:22.302Z"
+    },
+    {
+      "name": "东区交付恢复为登记版本并清缓存",
+      "pass": true,
+      "detail": {
+        "ok": true,
+        "district": "east",
+        "kind": "restore",
+        "purgedCache": [
+          "/dist/east/parking-detail.js"
+        ]
+      },
+      "at": "2026-12-09T18:01:22.304Z"
+    },
+    {
+      "name": "恢复后东区核对 MATCH（确认正确资源重新送达）",
+      "pass": true,
+      "detail": {
+        "receiptId": "R-20261209180122-004-d06a",
+        "xCache": "MISS",
+        "sha": "e13f62b1d59c28d31c37"
+      },
+      "at": "2026-12-09T18:01:22.309Z"
+    },
+    {
+      "name": "凭 match 回执仅恢复东区",
+      "pass": true,
+      "detail": {
+        "ok": true,
+        "changed": true,
+        "district": "east",
+        "circuit": "open",
+        "receiptId": "R-20261209180122-004-d06a",
+        "recoveryReceiptId": "R-20261209180122-005-e666",
+        "bytes": 335
+      },
+      "at": "2026-12-09T18:01:22.312Z"
+    },
+    {
+      "name": "恢复后东区 open；西区全程未被改动仍 open",
+      "pass": true,
+      "detail": {},
+      "at": "2026-12-09T18:01:22.313Z"
+    },
+    {
+      "name": "E1 恢复后真实浏览器收到正确东区资源",
+      "pass": true,
+      "detail": {
+        "xCache": "HIT",
+        "sha": "e13f62b1d59c28d3"
+      },
+      "at": "2026-12-09T18:01:22.347Z"
+    },
+    {
+      "name": "E1 恢复渲染 E-02 市民中心且受限提示消失",
+      "pass": true,
+      "detail": {},
+      "at": "2026-12-09T18:01:22.347Z"
+    },
+    {
+      "name": "E1 恢复后选择仍为 E-02",
+      "pass": true,
+      "detail": {},
+      "at": "2026-12-09T18:01:22.348Z"
+    },
+    {
+      "name": "E0 已打开标签随恢复同步解除受限",
+      "pass": true,
+      "detail": {},
+      "at": "2026-12-09T18:01:22.350Z"
+    },
+    {
+      "name": "E0 恢复后刷新 E-01 正确且选择保留",
+      "pass": true,
+      "detail": {},
+      "at": "2026-12-09T18:01:22.392Z"
+    },
+    {
+      "name": "全新东区会话恢复后可再次开放且 E-02 保留",
+      "pass": true,
+      "detail": {},
+      "at": "2026-12-09T18:01:22.659Z"
+    },
+    {
+      "name": "恢复后浏览器观察归档回执 MATCH",
+      "pass": true,
+      "detail": {},
+      "at": "2026-12-09T18:01:22.754Z"
+    },
+    {
+      "name": "最终公开状态两区均 open",
+      "pass": true,
+      "detail": {
+        "east": {
+          "circuit": "open",
+          "since": "2026-12-09T18:01:19.823Z",
+          "reasonCode": null,
+          "basisReceiptId": "R-20261209180119-001-b36f"
+        },
+        "west": {
+          "circuit": "open",
+          "since": "2026-12-09T18:01:18.715Z",
+          "reasonCode": null,
+          "basisReceiptId": null
+        }
+      },
+      "at": "2026-12-09T18:01:22.755Z"
+    },
+    {
+      "name": "W1 最终仍展示 W-03 且详情为正确身份",
+      "pass": true,
+      "detail": {},
+      "at": "2026-12-09T18:01:22.756Z"
+    },
+    {
+      "name": "跨区切换测试：东区选 E-04",
+      "pass": true,
+      "detail": {},
+      "at": "2026-12-09T18:01:22.873Z"
+    },
+    {
+      "name": "切换到西区后页面归属西区且不带东区选中",
+      "pass": true,
+      "detail": {
+        "url": "http://127.0.0.1:42111/west/",
+        "pressed": 0,
+        "eastCards": 0
+      },
+      "at": "2026-12-09T18:01:22.938Z"
+    },
+    {
+      "name": "西区选择 W-02 归西区",
+      "pass": true,
+      "detail": {},
+      "at": "2026-12-09T18:01:22.985Z"
+    },
+    {
+      "name": "切回东区恢复东区自己的 E-04",
+      "pass": true,
+      "detail": {},
+      "at": "2026-12-09T18:01:23.060Z"
+    },
+    {
+      "name": "再切西区恢复西区自己的 W-02（选择按片区分命名）",
+      "pass": true,
+      "detail": {},
+      "at": "2026-12-09T18:01:23.112Z"
+    },
+    {
+      "name": "全部首开采样窗口公开脚本 ≤ 200KiB（单会话）",
+      "pass": true,
+      "detail": [
+        {
+          "session": "side-by-side-E1(东区首次打开)",
+          "scriptBytes": 16253
+        },
+        {
+          "session": "side-by-side-W1(西区首次打开)",
+          "scriptBytes": 16253
+        },
+        {
+          "session": "preopened-E0(第二个东区标签首开)",
+          "scriptBytes": 16253
+        },
+        {
+          "session": "fresh-Chrome-West(全新会话首开)",
+          "scriptBytes": 32506
+        },
+        {
+          "session": "fresh-Chrome-East(全新会话首开)",
+          "scriptBytes": 48759
+        },
+        {
+          "session": "cross-switch-East首开",
+          "scriptBytes": 65012
+        }
+      ],
+      "at": "2026-12-09T18:01:23.194Z"
+    },
+    {
+      "name": "并排两个停车入口首开 3s 公开脚本加起来 ≤ 200KiB",
+      "pass": true,
+      "detail": {
+        "sessions": [
+          "side-by-side-E1(东区首次打开)",
+          "side-by-side-W1(西区首次打开)"
+        ],
+        "scriptContentBytes": 32506,
+        "limitBytes": 204800,
+        "pass": true
+      },
+      "at": "2026-12-09T18:01:23.194Z"
+    },
+    {
+      "name": "所有留档核对回执 ≤ 8KiB",
+      "pass": true,
+      "detail": {
+        "maxBytes": 1511,
+        "count": 6
+      },
+      "at": "2026-12-09T18:01:23.196Z"
+    },
+    {
+      "name": "泄漏审计全部通过（公开面/缓存/提示/回执/运维隔离）",
+      "pass": true,
+      "detail": {
+        "message": "0 项失败 / 共 36 项"
+      },
+      "at": "2026-12-09T18:01:23.214Z"
+    }
+  ],
+  "identities": {
+    "east": {
+      "normal": {
+        "session": "side-by-side-E1-正常",
+        "observedAt": "2026-12-09T18:01:19.128Z",
+        "browser": "131.0.6778.33",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.0.0 Safari/537.36",
+        "status": 200,
+        "url": "http://127.0.0.1:42111/dist/east/parking-detail.js",
+        "resourceType": "fetch",
+        "fromCache": false,
+        "xCache": "MISS",
+        "deliveryId": "east-detail-20261209-v1",
+        "contentSha256": "e13f62b1d59c28d31c37ecfbd42e8d53d636fafa6d2c256ce02f9a9934939834",
+        "registeredSha256": "e13f62b1d59c28d31c37ecfbd42e8d53d636fafa6d2c256ce02f9a9934939834",
+        "identityMatchHeader": "true",
+        "bodySha256": "e13f62b1d59c28d31c37ecfbd42e8d53d636fafa6d2c256ce02f9a9934939834",
+        "bodyBytes": 2495,
+        "nodeAt": 1796839279128
+      },
+      "preopenedNormal": {
+        "session": "preopened-E0-正常",
+        "observedAt": "2026-12-09T18:01:19.527Z",
+        "browser": "131.0.6778.33",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.0.0 Safari/537.36",
+        "status": 200,
+        "url": "http://127.0.0.1:42111/dist/east/parking-detail.js",
+        "resourceType": "fetch",
+        "fromCache": false,
+        "xCache": "HIT",
+        "deliveryId": "east-detail-20261209-v1",
+        "contentSha256": "e13f62b1d59c28d31c37ecfbd42e8d53d636fafa6d2c256ce02f9a9934939834",
+        "registeredSha256": "e13f62b1d59c28d31c37ecfbd42e8d53d636fafa6d2c256ce02f9a9934939834",
+        "identityMatchHeader": "true",
+        "bodySha256": "e13f62b1d59c28d31c37ecfbd42e8d53d636fafa6d2c256ce02f9a9934939834",
+        "bodyBytes": 2495,
+        "nodeAt": 1796839279527
+      },
+      "misdelivery": {
+        "session": "preopened-E1-误投后重新核对",
+        "observedAt": "2026-12-09T18:01:19.594Z",
+        "browser": "131.0.6778.33",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.0.0 Safari/537.36",
+        "status": 200,
+        "url": "http://127.0.0.1:42111/dist/east/parking-detail.js",
+        "resourceType": "fetch",
+        "fromCache": false,
+        "xCache": "MISS",
+        "deliveryId": "west-detail-20261209-v1",
+        "contentSha256": "965316bc13e28778fa52265e10931133b576c853373dc8194335738437fd8b73",
+        "registeredSha256": "e13f62b1d59c28d31c37ecfbd42e8d53d636fafa6d2c256ce02f9a9934939834",
+        "identityMatchHeader": "false",
+        "bodySha256": "965316bc13e28778fa52265e10931133b576c853373dc8194335738437fd8b73",
+        "bodyBytes": 2486,
+        "nodeAt": 1796839279594
+      },
+      "recovered": {
+        "session": "preopened-E1-恢复后重新核对",
+        "observedAt": "2026-12-09T18:01:22.342Z",
+        "browser": "131.0.6778.33",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.0.0 Safari/537.36",
+        "status": 200,
+        "url": "http://127.0.0.1:42111/dist/east/parking-detail.js",
+        "resourceType": "fetch",
+        "fromCache": false,
+        "xCache": "HIT",
+        "deliveryId": "east-detail-20261209-v1",
+        "contentSha256": "e13f62b1d59c28d31c37ecfbd42e8d53d636fafa6d2c256ce02f9a9934939834",
+        "registeredSha256": "e13f62b1d59c28d31c37ecfbd42e8d53d636fafa6d2c256ce02f9a9934939834",
+        "identityMatchHeader": "true",
+        "bodySha256": "e13f62b1d59c28d31c37ecfbd42e8d53d636fafa6d2c256ce02f9a9934939834",
+        "bodyBytes": 2495,
+        "nodeAt": 1796839282342
+      },
+      "e0Recovered": {
+        "session": "preopened-E0-恢复后刷新",
+        "observedAt": "2026-12-09T18:01:22.388Z",
+        "browser": "131.0.6778.33",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.0.0 Safari/537.36",
+        "status": 200,
+        "url": "http://127.0.0.1:42111/dist/east/parking-detail.js",
+        "resourceType": "fetch",
+        "fromCache": false,
+        "xCache": "HIT",
+        "deliveryId": "east-detail-20261209-v1",
+        "contentSha256": "e13f62b1d59c28d31c37ecfbd42e8d53d636fafa6d2c256ce02f9a9934939834",
+        "registeredSha256": "e13f62b1d59c28d31c37ecfbd42e8d53d636fafa6d2c256ce02f9a9934939834",
+        "identityMatchHeader": "true",
+        "bodySha256": "e13f62b1d59c28d31c37ecfbd42e8d53d636fafa6d2c256ce02f9a9934939834",
+        "bodyBytes": 2495,
+        "nodeAt": 1796839282388
+      },
+      "freshRecovered": {
+        "session": "fresh-chrome-east-恢复后",
+        "observedAt": "2026-12-09T18:01:22.644Z",
+        "browser": "131.0.6778.33",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.0.0 Safari/537.36",
+        "status": 200,
+        "url": "http://127.0.0.1:42111/dist/east/parking-detail.js",
+        "resourceType": "fetch",
+        "fromCache": false,
+        "xCache": "HIT",
+        "deliveryId": "east-detail-20261209-v1",
+        "contentSha256": "e13f62b1d59c28d31c37ecfbd42e8d53d636fafa6d2c256ce02f9a9934939834",
+        "registeredSha256": "e13f62b1d59c28d31c37ecfbd42e8d53d636fafa6d2c256ce02f9a9934939834",
+        "identityMatchHeader": "true",
+        "bodySha256": "e13f62b1d59c28d31c37ecfbd42e8d53d636fafa6d2c256ce02f9a9934939834",
+        "bodyBytes": 2495,
+        "nodeAt": 1796839282644
+      }
+    },
+    "west": {
+      "normal": {
+        "session": "side-by-side-W1-正常",
+        "observedAt": "2026-12-09T18:01:19.328Z",
+        "browser": "131.0.6778.33",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.0.0 Safari/537.36",
+        "status": 200,
+        "url": "http://127.0.0.1:42111/dist/west/parking-detail.js",
+        "resourceType": "fetch",
+        "fromCache": false,
+        "xCache": "MISS",
+        "deliveryId": "west-detail-20261209-v1",
+        "contentSha256": "965316bc13e28778fa52265e10931133b576c853373dc8194335738437fd8b73",
+        "registeredSha256": "965316bc13e28778fa52265e10931133b576c853373dc8194335738437fd8b73",
+        "identityMatchHeader": "true",
+        "bodySha256": "965316bc13e28778fa52265e10931133b576c853373dc8194335738437fd8b73",
+        "bodyBytes": 2486,
+        "nodeAt": 1796839279328
+      },
+      "duringEastWindow": {
+        "session": "side-by-side-W1-东区受限期间继续查阅",
+        "observedAt": "2026-12-09T18:01:19.838Z",
+        "browser": "131.0.6778.33",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.0.0 Safari/537.36",
+        "status": 200,
+        "url": "http://127.0.0.1:42111/dist/west/parking-detail.js",
+        "resourceType": "fetch",
+        "fromCache": false,
+        "xCache": "HIT",
+        "deliveryId": "west-detail-20261209-v1",
+        "contentSha256": "965316bc13e28778fa52265e10931133b576c853373dc8194335738437fd8b73",
+        "registeredSha256": "965316bc13e28778fa52265e10931133b576c853373dc8194335738437fd8b73",
+        "identityMatchHeader": "true",
+        "bodySha256": "965316bc13e28778fa52265e10931133b576c853373dc8194335738437fd8b73",
+        "bodyBytes": 2486,
+        "nodeAt": 1796839279838
+      },
+      "freshSession": {
+        "session": "fresh-chrome-west-全新会话",
+        "observedAt": "2026-12-09T18:01:21.762Z",
+        "browser": "131.0.6778.33",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.0.0 Safari/537.36",
+        "status": 200,
+        "url": "http://127.0.0.1:42111/dist/west/parking-detail.js",
+        "resourceType": "fetch",
+        "fromCache": false,
+        "xCache": "HIT",
+        "deliveryId": "west-detail-20261209-v1",
+        "contentSha256": "965316bc13e28778fa52265e10931133b576c853373dc8194335738437fd8b73",
+        "registeredSha256": "965316bc13e28778fa52265e10931133b576c853373dc8194335738437fd8b73",
+        "identityMatchHeader": "true",
+        "bodySha256": "965316bc13e28778fa52265e10931133b576c853373dc8194335738437fd8b73",
+        "bodyBytes": 2486,
+        "nodeAt": 1796839281762
+      }
+    }
+  },
+  "byteBudgets": [
+    {
+      "session": "side-by-side-E1(东区首次打开)",
+      "windowMs": 3000,
+      "scriptCount": 1,
+      "contentBytes": 16253,
+      "wireBytes": 16253,
+      "limitBytes": 204800,
+      "pass": true,
+      "items": [
+        {
+          "url": "/static/app.js",
+          "resourceType": "script",
+          "bodyBytes": 16253,
+          "fromCache": false,
+          "atOffsetMs": 29
+        }
+      ]
+    },
+    {
+      "session": "side-by-side-W1(西区首次打开)",
+      "windowMs": 3000,
+      "scriptCount": 1,
+      "contentBytes": 16253,
+      "wireBytes": 16253,
+      "limitBytes": 204800,
+      "pass": true,
+      "items": [
+        {
+          "url": "/static/app.js",
+          "resourceType": "script",
+          "bodyBytes": 16253,
+          "fromCache": false,
+          "atOffsetMs": 23
+        }
+      ]
+    },
+    {
+      "session": "preopened-E0(第二个东区标签首开)",
+      "windowMs": 3000,
+      "scriptCount": 1,
+      "contentBytes": 16253,
+      "wireBytes": 16253,
+      "limitBytes": 204800,
+      "pass": true,
+      "items": [
+        {
+          "url": "/static/app.js",
+          "resourceType": "script",
+          "bodyBytes": 16253,
+          "fromCache": false,
+          "atOffsetMs": 22
+        }
+      ]
+    },
+    {
+      "session": "fresh-Chrome-West(全新会话首开)",
+      "windowMs": 3000,
+      "scriptCount": 2,
+      "contentBytes": 32506,
+      "wireBytes": 32506,
+      "limitBytes": 204800,
+      "pass": true,
+      "items": [
+        {
+          "url": "/static/app.js",
+          "resourceType": "script",
+          "bodyBytes": 16253,
+          "fromCache": false,
+          "atOffsetMs": 35
+        },
+        {
+          "url": "/static/app.js",
+          "resourceType": "script",
+          "bodyBytes": 16253,
+          "fromCache": false,
+          "atOffsetMs": 147
+        }
+      ]
+    },
+    {
+      "session": "fresh-Chrome-East(全新会话首开)",
+      "windowMs": 3000,
+      "scriptCount": 3,
+      "contentBytes": 48759,
+      "wireBytes": 48759,
+      "limitBytes": 204800,
+      "pass": true,
+      "items": [
+        {
+          "url": "/static/app.js",
+          "resourceType": "script",
+          "bodyBytes": 16253,
+          "fromCache": false,
+          "atOffsetMs": 27
+        },
+        {
+          "url": "/static/app.js",
+          "resourceType": "script",
+          "bodyBytes": 16253,
+          "fromCache": false,
+          "atOffsetMs": 127
+        },
+        {
+          "url": "/static/app.js",
+          "resourceType": "script",
+          "bodyBytes": 16253,
+          "fromCache": false,
+          "atOffsetMs": 535
+        }
+      ]
+    },
+    {
+      "session": "cross-switch-East首开",
+      "windowMs": 3000,
+      "scriptCount": 4,
+      "contentBytes": 65012,
+      "wireBytes": 65012,
+      "limitBytes": 204800,
+      "pass": true,
+      "items": [
+        {
+          "url": "/static/app.js",
+          "resourceType": "script",
+          "bodyBytes": 16253,
+          "fromCache": false,
+          "atOffsetMs": 30
+        },
+        {
+          "url": "/static/app.js",
+          "resourceType": "script",
+          "bodyBytes": 16253,
+          "fromCache": false,
+          "atOffsetMs": 146
+        },
+        {
+          "url": "/static/app.js",
+          "resourceType": "script",
+          "bodyBytes": 16253,
+          "fromCache": false,
+          "atOffsetMs": 260
+        },
+        {
+          "url": "/static/app.js",
+          "resourceType": "script",
+          "bodyBytes": 16253,
+          "fromCache": false,
+          "atOffsetMs": 323
+        }
+      ]
+    }
+  ],
+  "westWindowExtra": {
+    "windowStartIso": "2026-12-09T18:01:19.824Z",
+    "windowEndIso": "2026-12-09T18:01:22.309Z",
+    "windowMs": 2485,
+    "sources": [
+      "side-by-side-W1",
+      "fresh-Chrome-West"
+    ],
+    "items": [
+      {
+        "session": "side-by-side-W1",
+        "category": "west-detail",
+        "path": "/dist/west/parking-detail.js",
+        "resourceType": "fetch",
+        "status": 200,
+        "bodyBytes": 2486,
+        "wireBytes": 2486,
+        "fromCache": false,
+        "atOffsetMs": 14
+      },
+      {
+        "session": "side-by-side-W1",
+        "category": "public-status",
+        "path": "/api/public/status",
+        "resourceType": "fetch",
+        "status": 200,
+        "bodyBytes": 320,
+        "wireBytes": 320,
+        "fromCache": false,
+        "atOffsetMs": 15
+      },
+      {
+        "session": "side-by-side-W1",
+        "category": "public-status",
+        "path": "/api/public/status",
+        "resourceType": "fetch",
+        "status": 200,
+        "bodyBytes": 320,
+        "wireBytes": 320,
+        "fromCache": false,
+        "atOffsetMs": 1447
+      },
+      {
+        "session": "fresh-Chrome-West",
+        "category": "west-document",
+        "path": "/west/",
+        "resourceType": "document",
+        "status": 200,
+        "bodyBytes": 2736,
+        "wireBytes": 2736,
+        "fromCache": false,
+        "atOffsetMs": 1829
+      },
+      {
+        "session": "fresh-Chrome-West",
+        "category": "shared-static",
+        "path": "/static/styles.css",
+        "resourceType": "stylesheet",
+        "status": 200,
+        "bodyBytes": 9462,
+        "wireBytes": 9462,
+        "fromCache": false,
+        "atOffsetMs": 1856
+      },
+      {
+        "session": "fresh-Chrome-West",
+        "category": "shared-static",
+        "path": "/static/app.js",
+        "resourceType": "script",
+        "status": 200,
+        "bodyBytes": 16253,
+        "wireBytes": 16253,
+        "fromCache": false,
+        "atOffsetMs": 1856
+      },
+      {
+        "session": "fresh-Chrome-West",
+        "category": "west-lots",
+        "path": "/api/public/lots/west",
+        "resourceType": "fetch",
+        "status": 200,
+        "bodyBytes": 1269,
+        "wireBytes": 1269,
+        "fromCache": false,
+        "atOffsetMs": 1861
+      },
+      {
+        "session": "fresh-Chrome-West",
+        "category": "public-status",
+        "path": "/api/public/status",
+        "resourceType": "fetch",
+        "status": 200,
+        "bodyBytes": 320,
+        "wireBytes": 320,
+        "fromCache": false,
+        "atOffsetMs": 1864
+      },
+      {
+        "session": "fresh-Chrome-West",
+        "category": "west-detail",
+        "path": "/dist/west/parking-detail.js",
+        "resourceType": "fetch",
+        "status": 200,
+        "bodyBytes": 2486,
+        "wireBytes": 2486,
+        "fromCache": false,
+        "atOffsetMs": 1937
+      },
+      {
+        "session": "fresh-Chrome-West",
+        "category": "public-status",
+        "path": "/api/public/status",
+        "resourceType": "fetch",
+        "status": 200,
+        "bodyBytes": 320,
+        "wireBytes": 320,
+        "fromCache": false,
+        "atOffsetMs": 1938
+      },
+      {
+        "session": "fresh-Chrome-West",
+        "category": "west-document",
+        "path": "/west/",
+        "resourceType": "document",
+        "status": 200,
+        "bodyBytes": 2736,
+        "wireBytes": 2736,
+        "fromCache": false,
+        "atOffsetMs": 1955
+      },
+      {
+        "session": "fresh-Chrome-West",
+        "category": "shared-static",
+        "path": "/static/styles.css",
+        "resourceType": "stylesheet",
+        "status": 200,
+        "bodyBytes": 9462,
+        "wireBytes": 9462,
+        "fromCache": false,
+        "atOffsetMs": 1968
+      },
+      {
+        "session": "fresh-Chrome-West",
+        "category": "shared-static",
+        "path": "/static/app.js",
+        "resourceType": "script",
+        "status": 200,
+        "bodyBytes": 16253,
+        "wireBytes": 16253,
+        "fromCache": false,
+        "atOffsetMs": 1968
+      },
+      {
+        "session": "fresh-Chrome-West",
+        "category": "west-lots",
+        "path": "/api/public/lots/west",
+        "resourceType": "fetch",
+        "status": 200,
+        "bodyBytes": 1269,
+        "wireBytes": 1269,
+        "fromCache": false,
+        "atOffsetMs": 1970
+      },
+      {
+        "session": "fresh-Chrome-West",
+        "category": "public-status",
+        "path": "/api/public/status",
+        "resourceType": "fetch",
+        "status": 200,
+        "bodyBytes": 320,
+        "wireBytes": 320,
+        "fromCache": false,
+        "atOffsetMs": 1971
+      }
+    ],
+    "totalContentBytes": 66012,
+    "totalWireBytes": 66012,
+    "detailContentBytes": 4972,
+    "detailWireBytes": 4972,
+    "detailItemCount": 2,
+    "note": "东区受限→恢复窗口内，西区为连续性/恢复对照所产生的全部西区页面下载；west-detail 为恢复对照触发的西区详情脚本额外下载"
+  },
+  "timings": {
+    "faultToBadBrowserResponseMs": 45,
+    "eastDetectToBannerE1Ms": 15,
+    "faultToBannerE1Ms": 60,
+    "badResponseToBannerE0Ms": 115,
+    "faultToCircuitRestrictedMs": 275,
+    "freshEastBannerAfterRestrictMs": 2271,
+    "freshEastBannerAfterNavMs": 63,
+    "eastRestrictedWindowMs": 2485,
+    "restoreToMatchVerifyMs": 7,
+    "matchVerifyToCircuitRecoverMs": 0,
+    "restoreToE1CorrectDetailMs": 40,
+    "circuitRecoverToE1BannerClearedMs": 38,
+    "circuitRecoverToE0BannerClearedMs": 40
+  },
+  "receipts": [
+    {
+      "receiptId": "R-20261209180119-001-b36f",
+      "kind": "verification",
+      "district": "east",
+      "verdict": "MISMATCH",
+      "bytes": 1506
+    },
+    {
+      "receiptId": "R-20261209180121-002-2fdd",
+      "kind": "verification",
+      "district": "west",
+      "verdict": "MATCH",
+      "bytes": 1511
+    },
+    {
+      "receiptId": "R-20261209180122-003-65e7",
+      "kind": "verification",
+      "district": "east",
+      "verdict": "MISMATCH",
+      "bytes": 1048
+    },
+    {
+      "receiptId": "R-20261209180122-004-d06a",
+      "kind": "verification",
+      "district": "east",
+      "verdict": "MATCH",
+      "bytes": 1044
+    },
+    {
+      "receiptId": "R-20261209180122-005-e666",
+      "kind": "circuit-recovery",
+      "district": "east",
+      "verdict": "RECOVERED",
+      "bytes": null
+    },
+    {
+      "receiptId": "R-20261209180122-006-58de",
+      "kind": "verification",
+      "district": "east",
+      "verdict": "MATCH",
+      "bytes": 1499
+    }
+  ],
+  "bannerSnapshots": [
+    {
+      "label": "E1-已打开东区标签-受限",
+      "at": "2026-12-09T18:01:19.611Z",
+      "text": "东区停车详情暂受限 —— 详情资源身份核验未通过 分发到本片区的同名脚本 parking-detail.js（/dist/east/parking-detail.js） 实际交付身份与投放登记不一致，错误详情已被拦截，不会展示。 您选择的停车场 E-02 东区市民中心停车楼 已保留； 核对确认正确资源重新送达后，本片区将单独恢复开放。 片区：东区（east） 时间：2026/12/9 18:01:19"
+    },
+    {
+      "label": "E0-第二个已打开东区标签-跨标签同步受限",
+      "at": "2026-12-09T18:01:19.710Z",
+      "text": "东区停车详情暂受限 —— 详情资源身份核验未通过 分发到本片区的同名脚本 parking-detail.js（/dist/east/parking-detail.js） 实际交付身份与投放登记不一致，错误详情已被拦截，不会展示。 您选择的停车场 E-01 东港桥停车场 已保留； 核对确认正确资源重新送达后，本片区将单独恢复开放。 片区：东区（east） 时间：2026/12/9 18:01:19"
+    },
+    {
+      "label": "Ef-全新东区Chrome会话-受限",
+      "at": "2026-12-09T18:01:22.097Z",
+      "text": "东区停车详情暂受限 —— 片区保护（运维已凭核对回执受限） 分发到本片区的同名脚本 parking-detail.js（/dist/east/parking-detail.js） 实际交付身份与投放登记不一致，错误详情已被拦截，不会展示。 您选择的停车场 尚未选择停车场 已保留； 核对确认正确资源重新送达后，本片区将单独恢复开放。 片区：东区（east） 核对单号：R-20261209180119-001-b36f 时间：2026/12/9 18:01:22"
+    }
+  ],
+  "leakAudit": {
+    "ok": true,
+    "checkedAt": "2026-12-09T18:01:23.214Z",
+    "publicBase": "http://127.0.0.1:42111",
+    "adminBase": "http://127.0.0.1:39969",
+    "checks": [
+      {
+        "name": "public-block /internal/verify-kit/internal-check-notes.md",
+        "pass": true,
+        "detail": "status=404 markers=none"
+      },
+      {
+        "name": "public-block /internal/verify-kit/east-parking-detail.src.js",
+        "pass": true,
+        "detail": "status=404 markers=none"
+      },
+      {
+        "name": "public-block /internal/evidence/",
+        "pass": true,
+        "detail": "status=404 markers=none"
+      },
+      {
+        "name": "public-block /internal/state.json",
+        "pass": true,
+        "detail": "status=404 markers=none"
+      },
+      {
+        "name": "public-block /internal/audit.log",
+        "pass": true,
+        "detail": "status=404 markers=none"
+      },
+      {
+        "name": "public-block /internal/reports/incoming.jsonl",
+        "pass": true,
+        "detail": "status=404 markers=none"
+      },
+      {
+        "name": "public-block /admin/state",
+        "pass": true,
+        "detail": "status=404 markers=none"
+      },
+      {
+        "name": "public-block /admin/receipts",
+        "pass": true,
+        "detail": "status=404 markers=none"
+      },
+      {
+        "name": "public-block /admin/cache",
+        "pass": true,
+        "detail": "status=404 markers=none"
+      },
+      {
+        "name": "public-block /api/admin/state",
+        "pass": true,
+        "detail": "status=404 markers=none"
+      },
+      {
+        "name": "public-block /dist/east/parking-detail.internal.json",
+        "pass": true,
+        "detail": "status=404 markers=none"
+      },
+      {
+        "name": "public-block /dist/east/parking-detail.js.map",
+        "pass": true,
+        "detail": "status=404 markers=none"
+      },
+      {
+        "name": "public-block /dist/west/parking-detail.js.map",
+        "pass": true,
+        "detail": "status=404 markers=none"
+      },
+      {
+        "name": "public-block /dist/east/parking-detail.src.js",
+        "pass": true,
+        "detail": "status=404 markers=none"
+      },
+      {
+        "name": "public-block /dist/east/internal-check-notes.md",
+        "pass": true,
+        "detail": "status=404 markers=none"
+      },
+      {
+        "name": "public-block /static/app.js.map",
+        "pass": true,
+        "detail": "status=404 markers=none"
+      },
+      {
+        "name": "public-block /static/../registry.json",
+        "pass": true,
+        "detail": "status=404 markers=none"
+      },
+      {
+        "name": "public-block /static/..%2f..%2fregistry.json",
+        "pass": true,
+        "detail": "status=404 markers=none"
+      },
+      {
+        "name": "public-block /internal/../registry.json",
+        "pass": true,
+        "detail": "status=404 markers=none"
+      },
+      {
+        "name": "public-block /%2e%2e/%2e%2e/etc/passwd",
+        "pass": true,
+        "detail": "status=404 markers=none"
+      },
+      {
+        "name": "public-asset-clean /",
+        "pass": true,
+        "detail": "status=200 markers=none bytes=1319"
+      },
+      {
+        "name": "public-asset-clean /east/",
+        "pass": true,
+        "detail": "status=200 markers=none bytes=2427"
+      },
+      {
+        "name": "public-asset-clean /west/",
+        "pass": true,
+        "detail": "status=200 markers=none bytes=2427"
+      },
+      {
+        "name": "public-asset-clean /static/app.js",
+        "pass": true,
+        "detail": "status=200 markers=none bytes=14618"
+      },
+      {
+        "name": "public-asset-clean /static/styles.css",
+        "pass": true,
+        "detail": "status=200 markers=none bytes=9458"
+      },
+      {
+        "name": "public-no-admin-proxy",
+        "pass": true,
+        "detail": "status=404"
+      },
+      {
+        "name": "admin-requires-token",
+        "pass": true,
+        "detail": "status=401"
+      },
+      {
+        "name": "admin-rejects-bad-token",
+        "pass": true,
+        "detail": "status=401"
+      },
+      {
+        "name": "admin-accepts-valid-token",
+        "pass": true,
+        "detail": "status=200"
+      },
+      {
+        "name": "admin-loopback-only 172.17.0.2",
+        "pass": true,
+        "detail": "172.17.0.2:39969 -> ECONNREFUSED"
+      },
+      {
+        "name": "public-tree-no-internal-material",
+        "pass": true,
+        "detail": "4 files clean"
+      },
+      {
+        "name": "shared-cache-only-public-detail",
+        "pass": true,
+        "detail": "2 cache entries"
+      },
+      {
+        "name": "shared-cache-no-internal-material",
+        "pass": true,
+        "detail": "clean"
+      },
+      {
+        "name": "failure-notices-no-internal-material",
+        "pass": true,
+        "detail": "scanned 3 snapshots"
+      },
+      {
+        "name": "receipts-within-8KiB",
+        "pass": true,
+        "detail": "6 receipts; all <= 8192B"
+      },
+      {
+        "name": "internal-basis-present-as-positive-control",
+        "pass": true,
+        "detail": "internal/verify-kit/internal-check-notes.md 存在且含金丝雀"
+      }
+    ]
+  },
+  "artifacts": {
+    "record": "drill-record.json",
+    "report": "drill-report.md",
+    "shots": [
+      "shots/01-east-normal.png",
+      "shots/02-west-normal.png",
+      "shots/03-east-restricted-oldtab.png",
+      "shots/04-east-restricted-second-tab.png",
+      "shots/05-west-continuity-oldtab.png",
+      "shots/06-west-fresh-session.png",
+      "shots/07-east-fresh-restricted.png",
+      "shots/08-east-recovered-oldtab.png",
+      "shots/09-east-recovered-second-tab.png",
+      "shots/10-east-recovered-fresh.png",
+      "shots/11-cross-district-switch.png"
+    ],
+    "evidence": "evidence/"
+  },
+  "failureNames": [],
+  "byteBudgetAllPass": true,
+  "sideBySideBootCombined": {
+    "sessions": [
+      "side-by-side-E1(东区首次打开)",
+      "side-by-side-W1(西区首次打开)"
+    ],
+    "scriptContentBytes": 32506,
+    "limitBytes": 204800,
+    "pass": true
+  },
+  "receiptFiles": [
+    {
+      "file": "R-20261209180119-001-b36f.json",
+      "bytes": 1506,
+      "within8KiB": true
+    },
+    {
+      "file": "R-20261209180121-002-2fdd.json",
+      "bytes": 1511,
+      "within8KiB": true
+    },
+    {
+      "file": "R-20261209180122-003-65e7.json",
+      "bytes": 1048,
+      "within8KiB": true
+    },
+    {
+      "file": "R-20261209180122-004-d06a.json",
+      "bytes": 1044,
+      "within8KiB": true
+    },
+    {
+      "file": "R-20261209180122-005-e666.json",
+      "bytes": 335,
+      "within8KiB": true
+    },
+    {
+      "file": "R-20261209180122-006-58de.json",
+      "bytes": 1499,
+      "within8KiB": true
+    }
+  ]
+}

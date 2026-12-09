@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>市政停车查询站 · 双片区入口</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body class="portal-body">
+  <main class="portal">
+    <div class="brand brand-center">
+      <span class="brand-mark">P</span>
+      <div>
+        <h1>市政停车查询站</h1>
+        <p class="brand-sub">东、西两个相邻片区同时投放 · 共用静态资源分发域 · 同名详情脚本按片区核验</p>
+      </div>
+    </div>
+    <div class="entry-cards">
+      <a class="entry-card entry-east" href="/east/" data-testid="portal-east">
+        <span class="entry-badge">东区</span>
+        <h2>东区停车查询入口</h2>
+        <p>东港桥、市民中心、东湾商圈、东湖公园、东站枢纽 P1</p>
+        <span class="entry-cta">进入东区查询 →</span>
+        <span class="entry-url">/east/ · /dist/east/parking-detail.js</span>
+      </a>
+      <a class="entry-card entry-west" href="/west/" data-testid="portal-west">
+        <span class="entry-badge">西区</span>
+        <h2>西区停车查询入口</h2>
+        <p>西津渡、人民医院、西市商圈、西山公园、西站枢纽 P2</p>
+        <span class="entry-cta">进入西区查询 →</span>
+        <span class="entry-url">/west/ · /dist/west/parking-detail.js</span>
+      </a>
+    </div>
+    <p class="portal-note">本地处置演练：东区误投 → 仅东区受限与核对恢复，西区服务连续；详见 <code>npm run drill</code> 生成的演练流水。</p>
+  </main>
+</body>
+</html>

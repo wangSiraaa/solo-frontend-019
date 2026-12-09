@@ -1,0 +1,52 @@
+{
+  "district": "east",
+  "districtName": "东区",
+  "updatedAt": "2026-12-09T08:00:00Z",
+  "lots": [
+    {
+      "lotId": "E-01",
+      "name": "东港桥停车场",
+      "address": "东港区滨江路12号",
+      "total": 120,
+      "available": 34,
+      "feePerHour": 5,
+      "tags": ["新能源充电", "无障碍车位"]
+    },
+    {
+      "lotId": "E-02",
+      "name": "东区市民中心停车楼",
+      "address": "东港区政通大道88号",
+      "total": 260,
+      "available": 71,
+      "feePerHour": 4,
+      "tags": ["立体停车", "政务服务直达"]
+    },
+    {
+      "lotId": "E-03",
+      "name": "东湾商圈地下车库",
+      "address": "东港区东湾路6号",
+      "total": 380,
+      "available": 12,
+      "feePerHour": 8,
+      "tags": ["商圈联动", "夜间优惠"]
+    },
+    {
+      "lotId": "E-04",
+      "name": "东湖公园停车场",
+      "address": "东港区环湖东路1号",
+      "total": 90,
+      "available": 45,
+      "feePerHour": 3,
+      "tags": ["公园旁", "大巴位"]
+    },
+    {
+      "lotId": "E-05",
+      "name": "东站交通枢纽P1",
+      "address": "东港区站前路1号",
+      "total": 500,
+      "available": 188,
+      "feePerHour": 6,
+      "tags": ["高铁换乘", "24小时"]
+    }
+  ]
+}

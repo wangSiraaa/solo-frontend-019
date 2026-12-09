@@ -1,0 +1,52 @@
+{
+  "district": "west",
+  "districtName": "西区",
+  "updatedAt": "2026-12-09T08:00:00Z",
+  "lots": [
+    {
+      "lotId": "W-01",
+      "name": "西津渡停车场",
+      "address": "西津区渡口街21号",
+      "total": 150,
+      "available": 52,
+      "feePerHour": 5,
+      "tags": ["古渡口景区", "新能源充电"]
+    },
+    {
+      "lotId": "W-02",
+      "name": "西区人民医院停车楼",
+      "address": "西津区健康路66号",
+      "total": 320,
+      "available": 28,
+      "feePerHour": 4,
+      "tags": ["就医优先", "无障碍车位"]
+    },
+    {
+      "lotId": "W-03",
+      "name": "西市商圈停车场",
+      "address": "西津区西市街100号",
+      "total": 420,
+      "available": 96,
+      "feePerHour": 7,
+      "tags": ["商圈联动", "充电设施"]
+    },
+    {
+      "lotId": "W-04",
+      "name": "西山公园停车场",
+      "address": "西津区环山北路3号",
+      "total": 110,
+      "available": 63,
+      "feePerHour": 3,
+      "tags": ["公园旁", "周末便民"]
+    },
+    {
+      "lotId": "W-05",
+      "name": "西站枢纽P2",
+      "address": "西津区站西路9号",
+      "total": 460,
+      "available": 210,
+      "feePerHour": 6,
+      "tags": ["高铁换乘", "24小时"]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "name": "parking-dual-district-drill",
+  "version": "1.0.0",
+  "private": true,
+  "description": "双片区停车查询与误投隔离/核对恢复本地演练系统（东区/西区共用静态分发域，同名 parking-detail.js 按片区核验身份）",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server/index.mjs",
+    "drill": "node scripts/drill.mjs",
+    "leak-audit": "node scripts/leak-audit.mjs",
+    "ops": "node scripts/ops.mjs",
+    "reset": "node scripts/reset-runtime.mjs",
+    "build-registry": "node scripts/build-registry.mjs",
+    "setup:browser": "bash scripts/setup-browser.sh"
+  },
+  "dependencies": {
+    "playwright": "^1.49.1"
+  }
+}

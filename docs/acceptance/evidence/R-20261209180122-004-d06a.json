@@ -1,0 +1,25 @@
+{
+  "receiptId": "R-20261209180122-004-d06a",
+  "archivedAt": "2026-12-09T18:01:22.307Z",
+  "kind": "verification",
+  "district": "east",
+  "url": "http://127.0.0.1:42111/dist/east/parking-detail.js",
+  "resourceName": "parking-detail.js",
+  "probe": "distribution-http-probe",
+  "probeMs": 2,
+  "httpStatus": 200,
+  "deliveredDeliveryId": "east-detail-20261209-v1",
+  "headers": {
+    "x-delivery-id": "east-detail-20261209-v1",
+    "x-content-sha256": "e13f62b1d59c28d31c37ecfbd42e8d53d636fafa6d2c256ce02f9a9934939834",
+    "x-registered-sha256": "e13f62b1d59c28d31c37ecfbd42e8d53d636fafa6d2c256ce02f9a9934939834",
+    "x-identity-match": "true",
+    "x-cache": "MISS"
+  },
+  "bodySha256": "e13f62b1d59c28d31c37ecfbd42e8d53d636fafa6d2c256ce02f9a9934939834",
+  "registeredSha256": "e13f62b1d59c28d31c37ecfbd42e8d53d636fafa6d2c256ce02f9a9934939834",
+  "match": true,
+  "verdict": "MATCH",
+  "browserObservation": null,
+  "basis": "以 registry.json 投放登记 SHA-256 + deliveryId 为准；browserObservation 为真实 Chrome 响应摘录"
+}

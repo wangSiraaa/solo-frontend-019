@@ -1,0 +1,35 @@
+{
+  "receiptId": "R-20261209180121-002-2fdd",
+  "archivedAt": "2026-12-09T18:01:21.550Z",
+  "kind": "verification",
+  "district": "west",
+  "url": "http://127.0.0.1:42111/dist/west/parking-detail.js",
+  "resourceName": "parking-detail.js",
+  "probe": "distribution-http-probe",
+  "probeMs": 1,
+  "httpStatus": 200,
+  "deliveredDeliveryId": "west-detail-20261209-v1",
+  "headers": {
+    "x-delivery-id": "west-detail-20261209-v1",
+    "x-content-sha256": "965316bc13e28778fa52265e10931133b576c853373dc8194335738437fd8b73",
+    "x-registered-sha256": "965316bc13e28778fa52265e10931133b576c853373dc8194335738437fd8b73",
+    "x-identity-match": "true",
+    "x-cache": "HIT"
+  },
+  "bodySha256": "965316bc13e28778fa52265e10931133b576c853373dc8194335738437fd8b73",
+  "registeredSha256": "965316bc13e28778fa52265e10931133b576c853373dc8194335738437fd8b73",
+  "match": true,
+  "verdict": "MATCH",
+  "browserObservation": {
+    "session": "side-by-side-W1-东区受限期间继续查阅",
+    "observedAt": "2026-12-09T18:01:19.838Z",
+    "browser": "131.0.6778.33",
+    "status": 200,
+    "url": "http://127.0.0.1:42111/dist/west/parking-detail.js",
+    "xCache": "HIT",
+    "deliveryId": "west-detail-20261209-v1",
+    "contentSha256": "965316bc13e28778fa52265e10931133b576c853373dc8194335738437fd8b73",
+    "bodySha256": "965316bc13e28778fa52265e10931133b576c853373dc8194335738437fd8b73"
+  },
+  "basis": "以 registry.json 投放登记 SHA-256 + deliveryId 为准；browserObservation 为真实 Chrome 响应摘录"
+}

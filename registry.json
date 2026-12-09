@@ -1,0 +1,27 @@
+{
+  "schema": "parking-deployment-registry/v1",
+  "description": "双片区停车查询详情资源投放登记；同名脚本按片区路径+指纹区分身份",
+  "sharedDistributionOrigin": "http://127.0.0.1:8080",
+  "resourceName": "parking-detail.js",
+  "generatedAt": "2026-12-09T17:24:20.890Z",
+  "districts": {
+    "east": {
+      "district": "east",
+      "districtName": "东区",
+      "detailUrl": "/dist/east/parking-detail.js",
+      "resourceName": "parking-detail.js",
+      "deliveryId": "east-detail-20261209-v1",
+      "sha256": "e13f62b1d59c28d31c37ecfbd42e8d53d636fafa6d2c256ce02f9a9934939834",
+      "registeredArtifact": "releases/east/registered/parking-detail.js"
+    },
+    "west": {
+      "district": "west",
+      "districtName": "西区",
+      "detailUrl": "/dist/west/parking-detail.js",
+      "resourceName": "parking-detail.js",
+      "deliveryId": "west-detail-20261209-v1",
+      "sha256": "965316bc13e28778fa52265e10931133b576c853373dc8194335738437fd8b73",
+      "registeredArtifact": "releases/west/registered/parking-detail.js"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "receiptId": "R-20261209180122-005-e666",
+  "archivedAt": "2026-12-09T18:01:22.311Z",
+  "kind": "circuit-recovery",
+  "district": "east",
+  "verdict": "RECOVERED",
+  "basisReceiptId": "R-20261209180122-004-d06a",
+  "browserObservation": null,
+  "note": "恢复仅作用于经 match 回执确认重新送达正确资源的片区"
+}
